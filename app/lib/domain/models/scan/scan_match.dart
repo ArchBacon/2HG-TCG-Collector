@@ -14,6 +14,7 @@ enum ScanFailure {
   notInCatalog, // It recognized one, but it isn't in the catalog
   unsupported, // The game can't be scanned
   unavailable, // No server, Magic Sorter down or not set up, or no connection
+  limitReached, // Today's scans are used up (counted on the phone), until midnight
 }
 
 class ScanException implements Exception {

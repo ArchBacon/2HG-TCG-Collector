@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:app/data/repositories/scan/scan_repository.dart';
+import 'package:app/data/services/local/scan_quota.dart';
 import 'package:app/data/services/scanner/card_cropper.dart';
 import 'package:app/data/services/scanner/card_detector.dart';
 import 'package:app/data/services/scanner/card_detector_worker.dart';
@@ -321,6 +322,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
           ScanFailure.notInCatalog => 'Recognized ${failure.recognized ?? 'the card'}, but it isn\'t in the catalog.',
           ScanFailure.unsupported => 'Scanning isn\'t available for ${_game.displayName} yet.',
           ScanFailure.unavailable => 'Couldn\'t reach the scanner. Check your connection, then tap to try again.',
+          ScanFailure.limitReached => 'You\'ve used your ${ScanQuota.perDay} scans for today. More at midnight.',
         });
     }
   }

@@ -26,6 +26,9 @@ abstract final class Routes {
   /// '/app-settings/notifications'.
   static const notificationsPath = 'notifications';
 
+  /// The privacy policy, under either settings page, like [notificationsPath].
+  static const privacyPath = 'privacy';
+
   static String cardFor(String id) => '/card/$id';
 
   /// One of the user's collections or wishlists ([kind]), over its tab.

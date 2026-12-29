@@ -6,6 +6,7 @@ import 'package:app/ui/cart/widgets/cart_screen_container.dart';
 import 'package:app/ui/catalog/widgets/catalog_screen_container.dart';
 import 'package:app/ui/collection/widgets/collection_screen_container.dart';
 import 'package:app/ui/notifications/widgets/notifications_screen.dart';
+import 'package:app/ui/privacy/widgets/privacy_screen.dart';
 import 'package:app/ui/scan/widgets/scan_screen.dart';
 import 'package:app/ui/settings/widgets/settings_screen.dart';
 import 'package:app/ui/shared/app_state.dart';
@@ -67,8 +68,11 @@ GoRouter router() => GoRouter(
             GoRoute(
               path: Routes.settings,
               builder: (context, state) => const SettingsScreen(),
-              // The received notifications, over the tab (keeping the nav bar)
-              routes: [GoRoute(path: Routes.notificationsPath, builder: (context, state) => const NotificationsScreenContainer())],
+              // The received notifications and the privacy policy, over the tab (keeping the nav bar)
+              routes: [
+                GoRoute(path: Routes.notificationsPath, builder: (context, state) => const NotificationsScreenContainer()),
+                GoRoute(path: Routes.privacyPath, builder: (context, state) => const PrivacyScreen()),
+              ],
             ),
           ],
         ),
@@ -82,7 +86,10 @@ GoRouter router() => GoRouter(
     GoRoute(
       path: Routes.appSettings,
       builder: (context, state) => const SettingsScreen(),
-      routes: [GoRoute(path: Routes.notificationsPath, builder: (context, state) => const NotificationsScreenContainer())],
+      routes: [
+        GoRoute(path: Routes.notificationsPath, builder: (context, state) => const NotificationsScreenContainer()),
+        GoRoute(path: Routes.privacyPath, builder: (context, state) => const PrivacyScreen()),
+      ],
     ),
   ],
 );
