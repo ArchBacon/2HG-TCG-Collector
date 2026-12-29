@@ -91,7 +91,8 @@ final class ProductMatcher implements ResetInterface
         if (count($parts) < 2 || count($head) < 2) {
             return ProductMatch::missed($game, 'The name isn\'t "<SET> <number> - <card name>".');
         }
-        $number = $head[count($head) - 1];
+        // `001/203` (number / set size) is card 001
+        $number = explode('/', $head[count($head) - 1], 2)[0];
 
         $finishes = self::FINISHES[$game->value] ?? ['' => 'normal'];
         $suffix = count($parts) > 2 ? mb_strtolower(trim($parts[count($parts) - 1])) : '';
